@@ -1,0 +1,10 @@
+dataset/
+.venv/
+*.mp4
+*.avi
+*.jpg
+*.png
+*.csv
+*.pkl
+*.h5
+desktop.ini
