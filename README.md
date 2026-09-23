@@ -1,17 +1,22 @@
-# Computer Vision & Image Processing with OpenCV
+# Medical Deepfake Defense: Synthetic Tumor Detection
 
 ## Overview
-A collection of digital image processing scripts and computer vision techniques implemented in Python. This repository demonstrates core image manipulation workflows, from basic preprocessing to advanced feature extraction.
+This repository contains a Python-based research prototype designed to detect synthetic anomalies (deepfakes) injected into medical imaging scans. As healthcare systems increasingly rely on digitized records, this tool provides a defense layer to verify the integrity of MRI and CT scans against malicious synthetic tumor injections.
 
-## Implementations
-* **Edge Detection:** Extracts structural boundaries using Canny and Sobel operators.
-* **Histogram Equalization:** Enhances image contrast for better feature visibility in low-light conditions.
-* **Contour Masking:** Isolates specific objects and shapes from complex backgrounds.
-* **Image Pyramids:** Reconstructs and blends images at various resolutions (Gaussian and Laplacian pyramids).
+## Key Features
+* **Anomaly Detection:** Identifies pixel-level inconsistencies indicative of synthetic manipulation.
+* **Image Processing Pipeline:** Preprocesses raw medical scans for high-fidelity feature extraction.
+* **Automated Screening:** Flags high-probability synthetic injections for radiologist review.
 
 ## Tech Stack
 * **Language:** Python 3.x
-* **Libraries:** OpenCV (`cv2`), NumPy, Matplotlib
+* **Core Libraries:** OpenCV, Scikit-learn, NumPy, Pandas
+* **Data Handling:** Git LFS for managing high-resolution medical imaging datasets
 
-## Usage
-Clone the repository and run individual scripts. Ensure OpenCV is installed (`pip install opencv-python`).
+## System Architecture 
+*(Note: Replace this with the actual path to your architecture diagram)*
+![System Architecture](system_architecture.png)
+
+## Clone this repository:
+   ```bash
+   git clone [https://github.com/lokeshpoudyal10/Medical-Deepfake-Defense.git]
