@@ -1,0 +1,20 @@
+{
+  "model_name": "Baseline_1_OpenCV_RandomForest",
+  "binary_val_acc": 0.6667,
+  "binary_val_auc": 0.5114,
+  "binary_test_acc": 0.7727,
+  "binary_test_f1": 0.8718,
+  "binary_test_auc": 0.9294,
+  "multiclass_test_acc": 0.5,
+  "multiclass_test_macro_f1": 0.3554,
+  "test_binary_confusion_matrix": [
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      17
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+.git
+.venv
+__pycache__
+data/CT_scans
+data/CT_Deepfake_Forensics
+data/processed/patches
+reports
+tests

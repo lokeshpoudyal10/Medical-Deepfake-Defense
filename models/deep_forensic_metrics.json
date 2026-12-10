@@ -1,0 +1,48 @@
+{
+  "model_name": "Proposed_DualHead_Hybrid_ConvNeXt_Tiny",
+  "best_epoch": 25,
+  "optimal_threshold": 0.26,
+  "binary_val_auc": 1.0,
+  "binary_test_acc": 0.7727,
+  "binary_test_bal_acc": 0.6412,
+  "binary_test_f1": 0.8571,
+  "binary_test_auc": 0.8941,
+  "multiclass_test_acc": 0.7727,
+  "multiclass_test_macro_f1": 0.5611,
+  "test_binary_confusion_matrix": [
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      15
+    ]
+  ],
+  "test_multiclass_confusion_matrix": [
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      7,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      8
+    ]
+  ]
+}

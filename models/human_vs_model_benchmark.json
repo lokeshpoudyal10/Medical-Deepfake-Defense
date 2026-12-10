@@ -1,0 +1,37 @@
+[
+  {
+    "Evaluator": "Proposed Hybrid ConvNeXt-Tiny (TTA)",
+    "Role": "AI Forensic Detector",
+    "Patients_Evaluated": 15,
+    "Tampered_Scan_Catch_Rate": 0.8333,
+    "Overall_Correct_Verdict_Rate": 0.7333
+  },
+  {
+    "Evaluator": "Baseline Screening AI (Mirsky)",
+    "Role": "Diagnostic AI (Fooled by Attack)",
+    "Patients_Evaluated": 10,
+    "Tampered_Scan_Catch_Rate": 0.0,
+    "Overall_Correct_Verdict_Rate": 0.1
+  },
+  {
+    "Evaluator": "Human Radiologist 1",
+    "Role": "Board-Certified Radiologist",
+    "Patients_Evaluated": 15,
+    "Tampered_Scan_Catch_Rate": 0.0,
+    "Overall_Correct_Verdict_Rate": 0.2
+  },
+  {
+    "Evaluator": "Human Radiologist 2",
+    "Role": "Board-Certified Radiologist",
+    "Patients_Evaluated": 15,
+    "Tampered_Scan_Catch_Rate": 0.0833,
+    "Overall_Correct_Verdict_Rate": 0.2667
+  },
+  {
+    "Evaluator": "Human Radiologist 3",
+    "Role": "Board-Certified Radiologist",
+    "Patients_Evaluated": 15,
+    "Tampered_Scan_Catch_Rate": 0.0,
+    "Overall_Correct_Verdict_Rate": 0.2
+  }
+]
