@@ -1,9 +1,9 @@
 import base64
 import hashlib
 import io
-from pathlib import Path
 import os
 import urllib.request
+from pathlib import Path
 
 import cv2
 import numpy as np
