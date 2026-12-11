@@ -6,6 +6,7 @@ from app.api.main import app
 from src.explainability.pdf_report import build_forensic_pdf_report
 from src.inference.predictor import ForensicPredictor
 
+
 def _make_synthetic_png_bytes() -> bytes:
     img = np.random.randint(30, 200, size=(512, 512), dtype=np.uint8)
     ok, buf = cv2.imencode(".png", img)
