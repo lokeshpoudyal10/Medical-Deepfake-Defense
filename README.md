@@ -114,3 +114,7 @@ docker compose up --build -d
 Streamlit Dashboard: http://localhost:8501
 
 FastAPI Swagger Docs: http://localhost:8000/docs
+
+## Live Interactive Demos
+
+* **Primary Deployment (Posit Connect Cloud — 4 GB RAM):** `https://<your-posit-id>.share.connect.posit.cloud`
