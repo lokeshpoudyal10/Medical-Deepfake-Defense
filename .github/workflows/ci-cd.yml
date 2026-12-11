@@ -22,7 +22,8 @@ jobs:
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt requests httpx
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
 
       - name: Lint Code with Ruff
         run: ruff check src app tests --ignore E501
@@ -45,6 +46,5 @@ jobs:
       - name: Smoke Test Container Health Endpoint
         run: |
           docker run -d --name medfake-smoke -p 8000:8000 medfake-ct-forensics:ci
-          sleep 5
-          curl --fail http://localhost:8000/health
+          curl --retry 6 --retry-delay 3 --retry-connrefused --fail http://localhost:8000/health
           docker stop medfake-smoke
