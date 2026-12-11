@@ -2,6 +2,8 @@ import base64
 import hashlib
 import io
 from pathlib import Path
+import os
+import urllib.request
 
 import cv2
 import numpy as np
@@ -50,6 +52,15 @@ class ForensicPredictor:
         self.model = DualHeadForensicConvNeXt().to(self.device)
         self.ckpt_loaded = False
         self.ckpt_epoch = 0
+        
+        ckpt_path = Path(ckpt_path)
+        model_url = os.getenv(
+            "MODEL_WEIGHTS_URL",
+            "https://github.com/lokeshpoudyal10/Medical-Deepfake-Defense/releases/download/v1.0.0/best_convnext_forensic.pth",
+        )
+        if not ckpt_path.exists() and model_url:
+            ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(model_url, ckpt_path)
 
         if Path(ckpt_path).exists():
             ckpt = torch.load(ckpt_path, map_location=self.device, weights_only=True)
@@ -60,7 +71,6 @@ class ForensicPredictor:
         self.model.eval()
 
     def load_image_to_hu(self, file_bytes: bytes, filename: str):
-        """Parses .dcm or .png/.jpg bytes into calibrated Hounsfield Units (HU) + metadata audit."""
         sha256_hash = hashlib.sha256(file_bytes).hexdigest()
         ext = Path(filename).suffix.lower()
         dicom_audit = {"file_type": ext.lstrip(".").upper() or "UNKNOWN", "is_dicom": False}
@@ -98,7 +108,6 @@ class ForensicPredictor:
         return hu_full, dicom_audit, sha256_hash
 
     def build_forensic_patch(self, hu_full: np.ndarray, cx: int, cy: int) -> np.ndarray:
-        """Extracts a 160x160x3 hybrid forensic tensor centered at (cx, cy)."""
         half = 80
         hu_padded = np.pad(hu_full, pad_width=half, mode="reflect")
         px_x = int(np.clip(cx, 0, hu_full.shape[1] - 1)) + half
@@ -115,7 +124,6 @@ class ForensicPredictor:
         return np.stack([ch0, ch1, ch2], axis=-1)
 
     def locate_most_suspicious_roi(self, hu_full: np.ndarray):
-        """Scans candidate lung grid patches when (x, y) coordinates are not provided."""
         h, w = hu_full.shape
         if h <= 192 and w <= 192:
             return w // 2, h // 2

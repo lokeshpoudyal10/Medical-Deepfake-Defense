@@ -22,3 +22,4 @@ data/processed/patches/
 
 models/*.pth
 reports/gradcam_samples/*.png
+models/*.zip
