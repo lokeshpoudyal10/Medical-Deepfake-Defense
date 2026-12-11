@@ -46,5 +46,16 @@ jobs:
       - name: Smoke Test Container Health Endpoint
         run: |
           docker run -d --name medfake-smoke -p 8000:8000 medfake-ct-forensics:ci
-          curl --retry 6 --retry-delay 3 --retry-connrefused --fail http://localhost:8000/health
+          for i in $(seq 1 15); do
+            if curl -sf http://localhost:8000/health; then
+              echo ""
+              echo "Health check succeeded!"
+              docker stop medfake-smoke
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Health check failed. Container logs:"
+          docker logs medfake-smoke
           docker stop medfake-smoke
+          exit 1
